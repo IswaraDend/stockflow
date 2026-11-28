@@ -215,4 +215,4 @@ As a sanity check, I removed `AND stock >= $2` from the order `UPDATE`. The over
 
 ## 6. Time spent
 
-_TODO: fill in honestly before submitting (hours, and which tools/assistants were used)._
+About **7 hours** in total.
