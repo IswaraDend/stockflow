@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom';
 import { isApiError } from './api/client';
+import { NewOrderPage } from './pages/NewOrderPage';
+import { OrderDetailPage } from './pages/OrderDetailPage';
+import { OrdersPage } from './pages/OrdersPage';
 import { ProductsPage } from './pages/ProductsPage';
 import './styles.css';
 
@@ -30,11 +33,18 @@ function App() {
           <NavLink to="/" end>
             Products
           </NavLink>
+          <NavLink to="/orders" end>
+            Orders
+          </NavLink>
+          <NavLink to="/orders/new">New order</NavLink>
         </nav>
       </header>
       <main className="content">
         <Routes>
           <Route path="/" element={<ProductsPage />} />
+          <Route path="/orders" element={<OrdersPage />} />
+          <Route path="/orders/new" element={<NewOrderPage />} />
+          <Route path="/orders/:id" element={<OrderDetailPage />} />
           <Route path="*" element={<p>Page not found.</p>} />
         </Routes>
       </main>
